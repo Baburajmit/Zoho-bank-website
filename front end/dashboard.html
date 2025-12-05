@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Zoho Bank — Dashboard</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="icon" type="image/png" href="assets/icons/Zoho_icon1.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo-left">
+      <img src="assets/images/Zoho_logo.png" alt="Zoho Logo" />
+    </div>
+    <h1 class="header-title">Zoho Bank</h1>
+    <div class="user-info">
+      <span id="userGreeting">Hello, User</span>
+      <div class="account-indicator">
+        <span class="indicator-dot"></span>
+        <span>Online Banking</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="left-section" id="leftSection">
+      <div class="image-container">
+        <img id="leftImage" class="left-image" src="assets/images/dash_bord1.png" alt="Bank illustration" />
+        <div class="image-overlay"></div>
+      </div>
+      <h2 id="leftTitle">Your Trusted Digital Banking Partner</h2>
+      <p id="leftText">Secure deposits, instant withdrawals and a clear transaction history — all in one place.</p>
+      
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <span class="stat-value" id="balanceValue">₹0.00</span>
+            <span class="stat-label">Available Balance</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-value" id="transactionCount">0</span>
+            <span class="stat-label">Transactions</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-section">
+      <div class="menu-card" id="menuCard" role="region" aria-label="Account Options">
+        <div class="card-header">
+          <h2>Account Options</h2>
+          <div class="account-summary">
+            <span class="account-name" id="accountName">Account Name</span>
+            <span class="account-number" id="accountNumber">XXXX XXXX XXXX</span>
+          </div>
+        </div>
+        <div class="options">
+          <button class="btn" data-action="deposit" onclick="startAction('deposit')">
+            <span class="btn-icon">💰</span>
+            <span>Deposit</span>
+          </button>
+          <button class="btn" data-action="withdraw" onclick="startAction('withdraw')">
+            <span class="btn-icon">💸</span>
+            <span>Withdraw</span>
+          </button>
+          <button class="btn" data-action="balance" onclick="startAction('balance')">
+            <span class="btn-icon">📊</span>
+            <span>Check Balance</span>
+          </button>
+          <button class="btn" data-action="details" onclick="startAction('details')">
+            <span class="btn-icon">💳</span>
+            <span>Account Details</span>
+          </button>
+          <button class="btn" data-action="history" onclick="startAction('history')">
+            <span class="btn-icon">📋</span>
+            <span>Transaction History</span>
+          </button>
+          <button class="btn cancel" onclick="logout()">
+            <span class="btn-icon">🚪</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="action-panel" id="actionPanel" aria-hidden="true">
+        <div class="action-inner">
+          <h2 id="actionTitle">Action</h2>
+          <div id="actionBody"></div>
+          <div class="action-footer">
+            <button class="btn back" onclick="goBack()">← Back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

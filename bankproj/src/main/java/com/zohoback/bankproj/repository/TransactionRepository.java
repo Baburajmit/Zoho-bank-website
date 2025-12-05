@@ -1,4 +1,12 @@
 package com.zohoback.bankproj.repository;
 
-public interface TransactionRepository {
+import com.zohoback.bankproj.entity.Transaction;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+
+    List<Transaction> findByAccountNumberOrderByIdDesc(String accountNumber);
+
 }

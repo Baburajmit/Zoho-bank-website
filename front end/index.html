@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoho Bank — Welcome</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/png" href="assets/icons/Zoho_icon1.png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="background-animation">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+
+  <header class="navbar">
+    <div class="logo-left">
+      <img src="assets/images/Zoho_logo.png" alt="Zoho Logo" />
+    </div>
+    <h1 class="header-title">Zoho Bank</h1>
+    <div class="header-badge">
+      <span class="badge-icon">🔐</span>
+      <span>Secure Banking</span>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Form section comes FIRST for mobile -->
+    <section class="form-section">
+      <div class="flip-container" id="flipContainer">
+        <div class="flipper" id="flipper">
+
+          <div class="front">
+            <div class="card-content">
+              <div class="card-header">
+                <h2>Create New Account</h2>
+                <div class="card-badge">
+                  <span>₹1000 Minimum</span>
+                </div>
+              </div>
+              <p class="meta">Start your banking journey with Zoho Bank</p>
+
+              <div class="input-group">
+                <div class="input-icon">
+                  <i class="fas fa-user"></i>
+                </div>
+                <input type="text" id="newName" placeholder="Full name (as per Aadhar)" />
+              </div>
+
+              <div class="input-group">
+                <div class="input-icon">
+                  <i class="fas fa-lock"></i>
+                </div>
+                <div class="pin-field">
+                  <input type="password" id="newPin" placeholder="4-digit PIN" maxlength="4" />
+                  <button type="button" class="toggle-eye" aria-label="Show PIN" onclick="togglePin('newPin', this)">
+                    <i class="fas fa-eye eye-icon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="terms-container">
+                <input type="checkbox" id="termsCheck" />
+                <label for="termsCheck">I agree to the <a href="#" class="terms-link" onclick="openTermsModal(); return false;">Terms & Conditions</a></label>
+              </div>
+
+              <div class="confirm-buttons">
+                <button class="btn accept" onclick="confirmAccount(1)">
+                  <span class="btn-text">Create Account</span>
+                  <span class="btn-loader"></span>
+                </button>
+                <button class="btn cancel" onclick="confirmAccount(2)">Cancel</button>
+              </div>
+
+              <p id="createMsg" class="msg"></p>
+              <p class="switch-text">
+                Already have an account?
+                <button class="link-like" onclick="flipTo('login')">Login here</button>
+              </p>
+            </div>
+          </div>
+
+          <div class="back">
+            <div class="card-content">
+              <div class="card-header">
+                <h2>Access Your Account</h2>
+                <div class="card-badge">
+                  <span>Secure Login</span>
+                </div>
+              </div>
+              <p class="meta">Welcome back to Zoho Bank</p>
+
+              <div class="input-group">
+                <div class="input-icon">
+                  <i class="fas fa-id-card"></i>
+                </div>
+                <input type="text" id="accNumber" placeholder="Account Number" />
+              </div>
+
+              <div class="input-group">
+                <div class="input-icon">
+                  <i class="fas fa-key"></i>
+                </div>
+                <div class="pin-field">
+                  <input type="password" id="accPin" placeholder="PIN" maxlength="4" />
+                  <button type="button" class="toggle-eye" aria-label="Show PIN" onclick="togglePin('accPin', this)">
+                    <i class="fas fa-eye eye-icon"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="login-options">
+                <div class="remember-me">
+                  <input type="checkbox" id="rememberMe" />
+                  <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="forgot-pin" onclick="openForgotPinModal(); return false;">Forgot PIN?</a>
+              </div>
+
+              <button class="btn access-btn" onclick="login()">
+                <span class="btn-text">Access Account</span>
+                <span class="btn-loader"></span>
+              </button>
+              <p id="loginMsg" class="msg"></p>
+
+              <p class="switch-text">
+                New to Zoho Bank?
+                <button class="link-like" onclick="flipTo('create')">Create account</button>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Info section comes SECOND for mobile -->
+    <section class="info-section" id="leftInfo">
+      <div class="image-container">
+        <img class="info-illustration" id="leftImage" src="assets/images/createAccount_image.jpg"
+          alt="Zoho Bank Illustration" />
+        <div class="image-overlay"></div>
+      </div>
+      <h2 id="leftTitle">Your Future, Your Bank</h2>
+      <p id="leftText">
+        Open your Zoho Bank account instantly and take the first step toward a secure digital future.
+        Manage your money with confidence and ease.
+      </p>
+
+      <div class="features-list">
+        <div class="feature-item">
+          <span class="feature-icon">⚡</span>
+          <span>Instant Account Opening</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🔐</span>
+          <span>Bank-Grade Security</span>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">📱</span>
+          <span>24/7 Digital Banking</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-spinner"></div>
+    <p>Processing your request...</p>
+  </div>
+
+  <!-- Terms & Conditions Modal -->
+  <div id="termsModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Terms & Conditions</h2>
+        <button class="close-btn" onclick="closeModal('termsModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="terms-content">
+          <h3>Zoho Bank Digital Banking Agreement</h3>
+          
+          <h4>1. Account Opening</h4>
+          <p>By opening an account with Zoho Bank, you agree to:</p>
+          <ul>
+            <li>Provide accurate and complete information</li>
+            <li>Maintain the confidentiality of your PIN</li>
+            <li>Notify us immediately of any unauthorized transactions</li>
+          </ul>
+          
+          <h4>2. PIN Security</h4>
+          <p>You are responsible for:</p>
+          <ul>
+            <li>Keeping your 4-digit PIN confidential</li>
+            <li>Not writing down or sharing your PIN</li>
+            <li>Changing your PIN periodically</li>
+            <li>Immediately reporting lost/stolen PIN</li>
+          </ul>
+          
+          <h4>3. Transactions</h4>
+          <p>All transactions are subject to:</p>
+          <ul>
+            <li>Minimum balance requirement of ₹1000</li>
+            <li>Transaction limits as per RBI guidelines</li>
+            <li>Verification and approval processes</li>
+          </ul>
+          
+          <h4>4. Liability</h4>
+          <p>Zoho Bank is not liable for:</p>
+          <ul>
+            <li>Losses due to compromised PIN</li>
+            <li>Technical issues beyond our control</li>
+            <li>Unauthorized access due to user negligence</li>
+          </ul>
+          
+          <h4>5. Amendments</h4>
+          <p>We reserve the right to modify these terms at any time. Continued use of services constitutes acceptance.</p>
+          
+          <div class="terms-agreement">
+            <input type="checkbox" id="readTerms">
+            <label for="readTerms">I have read and agree to the Terms & Conditions</label>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" onclick="acceptTerms()">Accept & Continue</button>
+        <button class="btn cancel" onclick="closeModal('termsModal')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot PIN Modal -->
+  <div id="forgotPinModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Reset Your PIN</h2>
+        <button class="close-btn" onclick="closeModal('forgotPinModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="forgot-pin-steps">
+          <!-- Step 1: Verify Account -->
+          <div id="step1" class="step active">
+            <h3>Step 1: Verify Account</h3>
+            <p>Enter your account details to verify identity</p>
+            
+            <div class="input-group">
+              <div class="input-icon">
+                <i class="fas fa-id-card"></i>
+              </div>
+              <input type="text" id="resetAccNumber" placeholder="Account Number" />
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">
+                <i class="fas fa-user"></i>
+              </div>
+              <input type="text" id="resetName" placeholder="Full Name (as per account)" />
+            </div>
+            
+            <button class="btn" onclick="verifyAccount()" id="verifyBtn">
+              <span class="btn-text">Verify Account</span>
+              <span class="btn-loader"></span>
+            </button>
+            <p id="step1Msg" class="msg"></p>
+          </div>
+          
+          <!-- Step 2: Enter OTP -->
+          <!-- Step 2: Enter OTP -->
+          <div id="step2" class="step">
+            <h3>Step 2: Enter OTP</h3>
+            <p>Enter the 4-digit OTP shown below</p>
+            <p class="otp-note">(For demonstration only. In production, OTP would be sent via SMS/Email)</p>
+            
+            <!-- OTP will be displayed here by JavaScript -->
+            
+            <div class="otp-container">
+              <input type="text" id="otp1" maxlength="1" onkeyup="moveToNext(1)" oninput="this.value=this.value.replace(/\D/g,'')" />
+              <input type="text" id="otp2" maxlength="1" onkeyup="moveToNext(2)" oninput="this.value=this.value.replace(/\D/g,'')" />
+              <input type="text" id="otp3" maxlength="1" onkeyup="moveToNext(3)" oninput="this.value=this.value.replace(/\D/g,'')" />
+              <input type="text" id="otp4" maxlength="1" onkeyup="moveToNext(4)" oninput="this.value=this.value.replace(/\D/g,'')" />
+            </div>
+            
+            <div class="otp-actions">
+              <button type="button" class="link-like" onclick="resendOTP()">Resend OTP</button>
+              <span id="otpTimer" class="timer">02:00</span>
+            </div>
+            
+            <button class="btn" onclick="verifyOTP()" id="verifyOtpBtn">
+              <span class="btn-text">Verify OTP</span>
+              <span class="btn-loader"></span>
+            </button>
+            <p id="step2Msg" class="msg"></p>
+          </div>
+          
+          <!-- Step 3: Set New PIN -->
+          <div id="step3" class="step">
+            <h3>Step 3: Set New PIN</h3>
+            <p>Create a new 4-digit PIN for your account</p>
+            
+            <div class="input-group">
+              <div class="input-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="pin-field">
+                <input type="password" id="newResetPin" placeholder="New 4-digit PIN" maxlength="4" />
+                <button type="button" class="toggle-eye" onclick="togglePin('newResetPin', this)">
+                  <i class="fas fa-eye eye-icon"></i>
+                </button>
+              </div>
+            </div>
+            
+            <div class="input-group">
+              <div class="input-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="pin-field">
+                <input type="password" id="confirmResetPin" placeholder="Confirm PIN" maxlength="4" />
+                <button type="button" class="toggle-eye" onclick="togglePin('confirmResetPin', this)">
+                  <i class="fas fa-eye eye-icon"></i>
+                </button>
+              </div>
+            </div>
+            
+            <button class="btn" onclick="setNewPIN()" id="setPinBtn">
+              <span class="btn-text">Set New PIN</span>
+              <span class="btn-loader"></span>
+            </button>
+            <p id="step3Msg" class="msg"></p>
+          </div>
+          
+          <!-- Step 4: Success -->
+          <div id="step4" class="step">
+            <div class="success-animation">
+              <div class="success-icon">✓</div>
+            </div>
+            <h3>PIN Reset Successful!</h3>
+            <p>Your PIN has been successfully reset.</p>
+            <p>You can now login with your new PIN.</p>
+            
+            <button class="btn" onclick="closeModal('forgotPinModal')">
+              Continue to Login
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>
