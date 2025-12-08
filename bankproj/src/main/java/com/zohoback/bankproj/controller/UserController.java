@@ -50,6 +50,8 @@ public class UserController {
             return ResponseEntity.badRequest().body("PIN must be 4 digits");
         }
 
+        u.setBalance(1000.0);
+
         String acc = generateAccNumber();
         u.setAccountNumber(acc);
         repo.save(u);

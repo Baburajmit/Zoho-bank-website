@@ -23,11 +23,11 @@ public class User {
     @Column(nullable = false)
     private String pin;
 
-    private double balance = 1000;
+    private Double balance = 1000.0;
 
     public User(){}
 
-    public User(Long id, String accountNumber, String name, String pin, double balance) {
+    public User(Long id, String accountNumber, String name, String pin, Double balance) {
         this.id = id;
         this.accountNumber = accountNumber;
         this.name = name;

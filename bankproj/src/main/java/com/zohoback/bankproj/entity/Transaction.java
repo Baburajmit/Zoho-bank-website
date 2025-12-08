@@ -18,13 +18,13 @@ public class Transaction {
 
     private String type;
 
-    private double amount;
+    private Double amount;
 
     private String time;
 
     public Transaction() {}
 
-    public Transaction(Long id, String accountNumber, String type, double amount, String time) {
+    public Transaction(Long id, String accountNumber, String type, Double amount, String time) {
         this.id = id;
         this.accountNumber = accountNumber;
         this.type = type;
