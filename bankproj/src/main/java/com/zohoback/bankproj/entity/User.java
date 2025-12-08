@@ -27,5 +27,11 @@ public class User {
 
     public User(){}
 
-
+    public User(Long id, String accountNumber, String name, String pin, double balance) {
+        this.id = id;
+        this.accountNumber = accountNumber;
+        this.name = name;
+        this.pin = pin;
+        this.balance = balance;
+    }
 }

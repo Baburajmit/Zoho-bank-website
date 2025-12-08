@@ -21,7 +21,7 @@ public class UserController {
     @Autowired
     private UserRepository repo;
 
-    private Map<String, OTPData> otpStore = new HashMap<>();
+    private final Map<String, OTPData> otpStore = new HashMap<>();
 
     private static class OTPData {
         String otp;
